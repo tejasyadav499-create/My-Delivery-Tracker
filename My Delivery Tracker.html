@@ -1,0 +1,78 @@
+<html>
+    <head>
+        <title>My Delivery Tracker</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                background-color: #e3b353;
+                text-align: center;
+                padding: 30px;
+            }
+            h1{
+                color:aqua;
+                
+            }
+            button{
+                background-color: coral; color: darkseagreen; padding: 10px 25px;border-radius: 20px ;margin: 5px ;cursor: pointer;
+            }
+            div{
+                border: 1px solid red;
+                width: 280px;
+                margin: 6px auto;
+                padding: 8px 12px;
+                text-align: left;
+                border-radius: 6px;
+
+            }
+
+
+        </style>
+    </head>
+    <body>
+        <h1>My delivery tracker</h1>
+        <button onclick="saveorder()">save order
+        </button>
+        <button onclick="startdelivery()">strart delivery
+        </button>
+        <div>json text:<span id="json-text"></span>
+        </div>
+        <div>Loaded item:<span id="loaded-item"></span></div>
+        <div>loaded price:<span id="loaded-price">
+        </span></div>
+        <div>Status:<span id="Status"></span></div>
+        <div>Result:<span id="Result"></span></div>
+        <script>
+            var order={item:"burger" , price:80 , shop:"food plalce"
+
+            };
+            function saveorder(){
+                var jsontext=JSON.stringify(order);
+                var loadedorder=JSON.parse(jsontext);
+                document.getElementById("json-text").innerHTML=jsontext;
+                document.getElementById("loaded-item").innerHTML=loadedorder.item;
+                document.getElementById("loaded-price").innerHTML="RS."+loadedorder.price;
+                
+            }
+            function delay(ms){
+                return new Promise(function (resolve) {
+                    setTimeout(resolve,ms)
+                });
+
+            }
+            async function startdelivery(){
+                document.getElementById("Result").innerHTML="";
+                document.getElementById("Status").innerHTML="order recived";
+                setTimeout(function(){
+                    document.getElementById("Status").innerHTML="Kitchen is prepairing";
+                }, 1000);
+                await delay(3000);
+                document.getElementById("Status").innerHTML="out for delivery";
+                await delay(2000);
+                document.getElementById("Result").innerHTML="your order has arrived";
+
+            }
+
+        </script>
+    </body>
+
+</html>
